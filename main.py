@@ -18,6 +18,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
+    # Self-check: read the file back and verify it is exactly what we wrote.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY + "\n", "entry.txt does not match ENTRY"
+    assert written.count("\n") == 1, "entry.txt must be exactly one line"
+    assert 1 <= len(ENTRY) <= 200 and ENTRY.strip()
 
 
 if __name__ == "__main__":
